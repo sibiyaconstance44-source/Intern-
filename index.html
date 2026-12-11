@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intern | South African Student & Employer Merit Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-tab="home">
+        <span class="brand-mark">IN</span>
+        <span>Intern<small>.za</small></span>
+      </a>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="Primary">
+        <button class="tab-btn active" data-tab="home">Home</button>
+        <button class="tab-btn" data-tab="student">Student Register</button>
+        <button class="tab-btn" data-tab="employer">Employer Search</button>
+        <button class="tab-btn" data-tab="pricing">Pricing</button>
+        <button class="tab-btn" data-tab="contact">Contact</button>
+      </nav>
+
+      <div class="auth-actions">
+        <span id="sessionBadge" class="session-badge hidden"></span>
+        <button id="openLoginBtn" class="btn btn-outline-light btn-sm">Log In</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HOME TAB ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-gold">Public Universities &amp; TVET Colleges Only</span>
+            <h1>Where South African Student Merit Meets the Market.</h1>
+            <p>
+              Register with your official student number or institutional email, update your verified
+              results every 3 months, build an automatic CV, and get ranked first when top companies search.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-gold" data-tab="student">Student Registration</button>
+              <button class="btn btn-white" data-tab="employer">Employer Talent Search</button>
+            </div>
+            <div class="trust-strip">
+              <span><strong>26</strong> Public Universities</span>
+              <span><strong>50</strong> Public TVET Colleges</span>
+              <span><strong>90-Day</strong> Verified Progress</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="status-dot"></span>
+              <span>Live Smart Ranking Preview</span>
+            </div>
+            <div class="mini-rank">
+              <div class="rank-top">
+                <span class="rank-badge">#1 Top Match</span>
+                <span class="score-pill">84.5% Avg • All Passed</span>
+              </div>
+              <h4>Thabo Mokoena — BTech Software Engineering</h4>
+              <p class="inst-line">Vaal University of Technology (VUT) • Verified Lecturer Ref</p>
+              <div class="mini-tags">
+                <span>WIL Completed</span>
+                <span>Java &amp; Python</span>
+                <span>SRC Tech Lead</span>
+              </div>
+            </div>
+            <div class="mini-rank muted-card">
+              <div class="rank-top">
+                <span class="rank-badge secondary">#2 Match</span>
+                <span class="score-pill">79.0% Avg • All Passed</span>
+              </div>
+              <h4>Lerato Ndlovu — National Diploma: IT</h4>
+              <p class="inst-line">Tshwane University of Technology (TUT) • Verified HOD Ref</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <h2>How Intern Works</h2>
+          <p>Built for mobile speed, verified academic merit, and direct employer hiring.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">01</div>
+            <h3>Instant Institution Detection</h3>
+            <p>Enter your public university or TVET email/student number. Private colleges and personal emails are automatically blocked.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">02</div>
+            <h3>3-Month Auto-CV Updates</h3>
+            <p>Snap or upload PDFs/images of your latest transcript, WIL, certificates, and extramurals every 3 months to track grade growth.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">03</div>
+            <h3>Smart Employer Ranking</h3>
+            <p>Companies filter by campus, course, and average %. Top-performing students who passed all modules appear first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT REGISTER & CV BUILDER TAB ==================== -->
+    <section id="tab-student" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-green">Government Public Institutions Only</span>
+          <h2>Student Registration &amp; Auto-CV Builder</h2>
+          <p>Register with your student number or institutional email to detect your campus and qualification automatically.</p>
+        </div>
+
+        <!-- Step 1: Verification & Registration -->
+        <div class="card form-card">
+          <h3>Step 1: Institutional Verification</h3>
+          <form id="studentRegForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="studentIdentifier">Student Number OR Institutional Email *</label>
+                <input
+                  type="text"
+                  id="studentIdentifier"
+                  placeholder="e.g. 22104589@edu.vut.ac.za or TUT20248812"
+                  required
+                />
+                <small class="hint">Try: <code>221045@edu.vut.ac.za</code>, <code>219884@ump.ac.za</code>, or <code>EWC20251104</code></small>
+              </div>
+
+              <div class="field">
+                <label for="studentFullName">Full Name *</label>
+                <input type="text" id="studentFullName" placeholder="e.g. Zodwa Sibiya" required />
+              </div>
+            </div>
+
+            <!-- Auto-Detection Banner -->
+            <div id="detectionBox" class="detection-box hidden"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="detectedInstitution">Detected Public University / TVET College</label>
+                <input type="text" id="detectedInstitution" readonly placeholder="Auto-detected from student ID/email" />
+              </div>
+
+              <div class="field">
+                <label for="detectedCourse">Detected Course / Qualification</label>
+                <input type="text" id="detectedCourse" placeholder="Auto-detected (or confirm your qualification)" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-green">Verify &amp; Activate Student Profile</button>
+          </form>
+        </div>
+
+        <!-- Step 2: 3-Month Academic & Portfolio Builder -->
+        <div class="two-col-layout" id="cvWorkspace">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Step 2: 3-Month Progress &amp; Uploads</h3>
+              <span class="cycle-badge">Next Update Due: 90 Days</span>
+            </div>
+            <p class="sub-text">Upload PDFs or phone photos of your latest documents to recalculate your average and update your CV.</p>
+
+            <form id="quarterlyUpdateForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="termLabel">Academic Term / Quarter</label>
+                  <select id="termLabel">
+                    <option value="Q4 2026 (Latest)">Q4 2026 (Latest)</option>
+                    <option value="Q3 2026">Q3 2026</option>
+                    <option value="Q2 2026">Q2 2026</option>
+                    <option value="Q1 2026">Q1 2026</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="termAverage">Term Average Percentage (%)</label>
+                  <input type="number" id="termAverage" min="0" max="100" step="0.1" placeholder="e.g. 82.5" required />
+                </div>
+              </div>
+
+              <div class="field checkbox-row">
+                <input type="checkbox" id="passedAllModules" checked />
+                <label for="passedAllModules">Passed all modules in this term (no failed subjects)</label>
+              </div>
+
+              <div class="upload-grid">
+                <label class="upload-tile">
+                  <span>📄 Academic Transcript (PDF / Image)</span>
+                  <input type="file" id="transcriptFile" accept=".pdf,image/*" capture="environment" />
+                  <small id="transcriptName">Tap to upload or take photo</small>
+                </label>
+
+                <label class="upload-tile">
+                  <span>🛠️ Practical / WIL / Internship Proof</span>
+                  <input type="file" id="wilFile" accept=".pdf,image/*" capture="environment" />
+                  <small id="wilName">Tap to upload or take photo</small>
+                </label>
+
+                <label class="upload-tile">
+                  <span>🏆 Certificates &amp; Achievements</span>
+                  <input type="file" id="certFile" accept=".pdf,image/*" capture="environment" />
+                  <small id="certName">Tap to upload or take photo</small>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="wilDetails">Practical Work / WIL / Internship Experience</label>
+                <textarea id="wilDetails" rows="2" placeholder="e.g. 6-month WIL IT Support Technician at Mpumalanga Provincial Dept"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="extramuralsInput">Extramurals, Leadership, Sports, Volunteering &amp; Projects</label>
+                <textarea id="extramuralsInput" rows="2" placeholder="e.g. Hackathon Winner 2026, Enactus Society Treasurer, University Netball Team"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="skillsInput">Key Technical &amp; Practical Skills (comma-separated)</label>
+                <input type="text" id="skillsInput" placeholder="e.g. Software Engineering, Python, SQL, Networking, Financial Accounting" />
+              </div>
+
+              <button type="submit" class="btn btn-gold full-width">Save 3-Month Update &amp; Rebuild CV</button>
+            </form>
+
+            <hr class="divider" />
+
+            <!-- Step 3: Institutional Reference Verification -->
+            <h3>Step 3: Institutional Reference Verification</h3>
+            <p class="sub-text">Only official Lecturer, Head of Department (HOD), or Dean emails from your institution are accepted.</p>
+            <form id="referenceForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="refName">Referee Full Name</label>
+                  <input type="text" id="refName" placeholder="e.g. Dr. S. Khumalo" required />
+                </div>
+                <div class="field">
+                  <label for="refRole">Position</label>
+                  <select id="refRole">
+                    <option value="Lecturer">Lecturer</option>
+                    <option value="Head of Department (HOD)">Head of Department (HOD)</option>
+                    <option value="Dean of Faculty">Dean of Faculty</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="refEmail">Institutional Email Address *</label>
+                <input type="email" id="refEmail" placeholder="e.g. skhumalo@vut.ac.za" required />
+              </div>
+              <button type="submit" class="btn btn-green">Verify &amp; Attach Reference</button>
+              <p id="refFeedback" class="feedback-msg"></p>
+            </form>
+          </div>
+
+          <!-- Live Auto-Built CV Preview -->
+          <aside class="card cv-preview" id="liveCvPreview">
+            <div class="cv-banner">
+              <div>
+                <span class="cv-label">AUTO-GENERATED VERIFIED CV</span>
+                <h3 id="cvName">Your Name</h3>
+                <p id="cvInstitution">Public University / TVET College</p>
+                <p id="cvCourse" class="cv-course">Qualification / Course</p>
+              </div>
+              <div class="cv-score-box">
+                <span class="big-avg" id="cvOverallAvg">0%</span>
+                <small id="cvTrend">No terms yet</small>
+              </div>
+            </div>
+
+            <div class="cv-section">
+              <h4>Academic Performance &amp; 3-Month Progression</h4>
+              <ul id="cvHistoryList" class="cv-list">
+                <li>Add your latest term results on the left to generate your grade progression.</li>
+              </ul>
+            </div>
+
+            <div class="cv-section">
+              <h4>Practical Work / WIL / Internships</h4>
+              <p id="cvWilText">No practical work added yet.</p>
+            </div>
+
+            <div class="cv-section">
+              <h4>Extramurals, Leadership &amp; Projects</h4>
+              <p id="cvExtraText">No extramural activities added yet.</p>
+            </div>
+
+            <div class="cv-section">
+              <h4>Skills &amp; Uploaded Evidence</h4>
+              <div id="cvSkillsTags" class="tag-wrap"></div>
+              <ul id="cvFilesList" class="file-list"></ul>
+            </div>
+
+            <div class="cv-section">
+              <h4>Verified Institutional References</h4>
+              <ul id="cvRefsList" class="cv-list">
+                <li>No verified institutional references yet.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EMPLOYER SEARCH TAB ==================== -->
+    <section id="tab-employer" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-gold">Smart Merit-First Ranking</span>
+          <h2>Employer Talent Search</h2>
+          <p>Filter verified public university and TVET students. Top candidates who passed all modules with the highest averages rank first.</p>
+        </div>
+
+        <!-- Search Filter Bar -->
+        <div class="card filter-card">
+          <div class="filter-grid">
+            <div class="field">
+              <label for="filterInstitution">University / TVET College</label>
+              <select id="filterInstitution">
+                <option value="ALL">All Public Universities &amp; TVETs</option>
+                <option value="Vaal University of Technology (VUT)">Vaal University of Technology (VUT)</option>
+                <option value="University of Mpumalanga (UMP)">University of Mpumalanga (UMP)</option>
+                <option value="Tshwane University of Technology (TUT)">Tshwane University of Technology (TUT)</option>
+                <option value="Ekurhuleni West TVET College (EWC)">Ekurhuleni West TVET College (EWC)</option>
+                <option value="University of Johannesburg (UJ)">University of Johannesburg (UJ)</option>
+                <option value="Gert Sibande TVET College">Gert Sibande TVET College</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filterCourse">Course / Qualification</label>
+              <input type="text" id="filterCourse" placeholder="e.g. Software Engineering, IT, Accounting" />
+            </div>
+
+            <div class="field">
+              <label for="filterMinAvg">Minimum Average (%)</label>
+              <input type="number" id="filterMinAvg" min="0" max="100" value="50" />
+            </div>
+
+            <div class="field">
+              <label for="filterSkill">Skills / Practicals / Extramurals</label>
+              <input type="text" id="filterSkill" placeholder="e.g. WIL, Python, Leadership" />
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <label class="checkbox-row">
+              <input type="checkbox" id="filterPassedAll" />
+              <span>Only show candidates who passed all modules</span>
+            </label>
+            <div class="plan-toggle">
+              <span>Employer Access Mode:</span>
+              <select id="employerTierSelect">
+                <option value="standard">Standard (3.5 — Single Institution)</option>
+                <option value="premium" selected>Premium (3.5 — Full CV &amp; Direct Contact)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ranked Results -->
+        <div id="searchSummaryBar" class="search-summary"></div>
+        <div id="candidateResults" class="results-stack"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING TAB ==================== -->
+    <section id="tab-pricing" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-green">Transparent Employer Access</span>
+          <h2>Simple, Affordable Hiring Plans</h2>
+          <p>Students register and build their verified CVs for free. Companies pay only when searching and recruiting verified talent.</p>
+          <div class="currency-switch">
+            <label for="currencyUnit">Display Unit:</label>
+            <select id="currencyUnit">
+              <option value="3.5">3.5 (Standard Unit)</option>
+              <option value="R 3.50">R 3.50 (ZAR)</option>
+              <option value="$ 3.50">$ 3.50 (USD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="card price-card">
+            <span class="tier-tag">Students</span>
+            <h3>Free Forever</h3>
+            <div class="price-fig">0</div>
+            <p class="price-desc">Full access for verified South African public university and TVET students.</p>
+            <ul class="check-list">
+              <li>Automatic public institution &amp; course detection</li>
+              <li>Auto-built CV with 3-month transcript &amp; WIL uploads</li>
+              <li>Grade average &amp; improvement tracker</li>
+              <li>Verified Lecturer, HOD, or Dean references</li>
+            </ul>
+            <button class="btn btn-green full-width" data-tab="student">Register as Student</button>
+          </div>
+
+          <div class="card price-card">
+            <span class="tier-tag">Standard Employer</span>
+            <h3>Single Campus Search</h3>
+            <div class="price-fig dynamic-price">3.5</div>
+            <p class="price-desc">Search and view ranked students from one university or TVET college of your choice.</p>
+            <ul class="check-list">
+              <li>Select 1 public university or TVET college</li>
+              <li>Smart merit ranking by average % &amp; pass rate</li>
+              <li>Filter by course, skills, practicals, and extramurals</li>
+              <li>View verified academic averages &amp; reference badges</li>
+            </ul>
+            <button class="btn btn-outline-green full-width" data-tab="employer">Start Standard Search</button>
+          </div>
+
+          <div class="card price-card featured-price">
+            <span class="tier-tag gold-tag">Premium Employer</span>
+            <h3>All-Access &amp; Direct Hire</h3>
+            <div class="price-fig dynamic-price">3.5</div>
+            <p class="price-desc">Advanced nationwide search, full CV access, and direct contact with top-ranked candidates.</p>
+            <ul class="check-list">
+              <li>Search across all 26 public universities &amp; 50 TVETs</li>
+              <li>Full downloadable CV, transcripts &amp; WIL evidence</li>
+              <li>Direct email &amp; phone contact with top-ranked students</li>
+              <li>Priority shortlist export for graduate &amp; WIL intake</li>
+            </ul>
+            <button class="btn btn-gold full-width" data-tab="employer">Unlock Premium Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT TAB ==================== -->
+    <section id="tab-contact" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-green">Support &amp; Partnerships</span>
+          <h2>Contact Intern</h2>
+          <p>Need help verifying your university/TVET domain, onboarding your company, or verifying a lecturer reference?</p>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card">
+            <h3>Send Us a Message</h3>
+            <form id="contactForm">
+              <div class="field">
+                <label for="contactName">Your Name / Company / Institution</label>
+                <input type="text" id="contactName" required placeholder="e.g. Sipho Dlamini / MTN Graduate Recruitment" />
+              </div>
+              <div class="field">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" required placeholder="you@domain.co.za" />
+              </div>
+              <div class="field">
+                <label for="contactType">Inquiry Type</label>
+                <select id="contactType">
+                  <option value="Student Verification">Student Number / Institutional Email Support</option>
+                  <option value="Employer Account">Employer / Company Recruitment Access</option>
+                  <option value="University / TVET Partnership">University / TVET WIL Office Partnership</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" rows="4" required placeholder="How can we assist you?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-green full-width">Send Message</button>
+              <p id="contactFeedback" class="feedback-msg"></p>
+            </form>
+          </div>
+
+          <div class="card contact-info-card">
+            <h3>Verification &amp; Compliance Desk</h3>
+            <p><strong>Academic Verification:</strong> support@intern.ac.za</p>
+            <p><strong>Employer Onboarding:</strong> employers@intern.co.za</p>
+            <p><strong>Coverage:</strong> All 26 South African Public Universities &amp; 50 Public TVET Colleges</p>
+            <hr class="divider" />
+            <h4>Supported Email Domains</h4>
+            <p class="sub-text">
+              Official student domains ending in <code>.ac.za</code> and <code>.edu.za</code> (including
+              <code>@ump.ac.za</code>, <code>@tut4life.ac.za</code>, <code>@edu.vut.ac.za</code>,
+              <code>@uj.ac.za</code>, <code>@unisa.ac.za</code>, <code>@ewc.edu.za</code>, and all DHET public TVET domains).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>Intern</strong> — South African Student Merit &amp; Graduate Recruitment Platform.</p>
+      <p class="footer-note">Built for Public Universities, TVET Colleges &amp; Verified Employers.</p>
+    </div>
+  </footer>
+
+  <!-- Login Modal (Student & Company) -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeLoginModal" class="close-btn" aria-label="Close">&times;</button>
+      <h3>Sign In to Intern</h3>
+      <div class="role-switch">
+        <button type="button" class="role-tab active" data-role="student">Student Login</button>
+        <button type="button" class="role-tab" data-role="company">Company Login</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label id="loginIdLabel" for="loginIdentifier">Student Number or Institutional Email</label>
+          <input type="text" id="loginIdentifier" required placeholder="e.g. 221045@edu.vut.ac.za" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password / Access PIN</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-green full-width">Continue</button>
+        <p id="loginFeedback" class="feedback-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Candidate Full CV Modal (for Employers) -->
+  <div id="candidateModal" class="modal" aria-hidden="true">
+    <div class="modal-content modal-lg">
+      <button id="closeCandidateModal" class="close-btn" aria-label="Close">&times;</button>
+      <div id="candidateModalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
