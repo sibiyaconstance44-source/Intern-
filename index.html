@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Intern | South African Student & Employer Merit Platform</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>intern</title>
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
-  <!-- Navigation -->
+  <!-- Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" data-tab="home">
-        <span class="brand-mark">IN</span>
-        <span>Intern<small>.za</small></span>
-      </a>
+      <a href="#home" class="brand" data-tab="home">intern</a>
 
       <nav class="nav-tabs" id="navTabs" aria-label="Primary">
         <button class="tab-btn active" data-tab="home">Home</button>
         <button class="tab-btn" data-tab="student">Student Register</button>
         <button class="tab-btn" data-tab="employer">Employer Search</button>
-        <button class="tab-btn" data-tab="pricing">Pricing</button>
+        <button class="tab-btn" data-tab="pricing">Pricing &amp; Pay</button>
         <button class="tab-btn" data-tab="contact">Contact</button>
+        <button class="tab-btn hidden" id="adminNavBtn" data-tab="admin">Owner Admin</button>
       </nav>
 
       <div class="auth-actions">
         <span id="sessionBadge" class="session-badge hidden"></span>
-        <button id="openLoginBtn" class="btn btn-outline-light btn-sm">Log In</button>
+        <button id="openLoginBtn" class="btn btn-light btn-sm">Log In</button>
       </div>
     </div>
   </header>
@@ -36,15 +34,16 @@
       <div class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="pill-gold">Public Universities &amp; TVET Colleges Only</span>
-            <h1>Where South African Student Merit Meets the Market.</h1>
+            <span class="pill-soft">South African Public Universities &amp; TVET Colleges</span>
+            <h1>Where Verified Student Merit Meets the Market.</h1>
             <p>
-              Register with your official student number or institutional email, update your verified
-              results every 3 months, build an automatic CV, and get ranked first when top companies search.
+              Students from all 26 public universities and 50 public TVET colleges register with their
+              official student number or email, update results every 3 months, build an automatic CV,
+              and rank first when companies search.
             </p>
             <div class="hero-cta">
-              <button class="btn btn-gold" data-tab="student">Student Registration</button>
-              <button class="btn btn-white" data-tab="employer">Employer Talent Search</button>
+              <button class="btn btn-light" data-tab="student">Student Registration</button>
+              <button class="btn btn-outline-light" data-tab="employer">Employer Search</button>
             </div>
             <div class="trust-strip">
               <span><strong>26</strong> Public Universities</span>
@@ -67,8 +66,8 @@
               <p class="inst-line">Vaal University of Technology (VUT) • Verified Lecturer Ref</p>
               <div class="mini-tags">
                 <span>WIL Completed</span>
-                <span>Java &amp; Python</span>
-                <span>SRC Tech Lead</span>
+                <span>Python &amp; Java</span>
+                <span>Coding Club Lead</span>
               </div>
             </div>
             <div class="mini-rank muted-card">
@@ -85,24 +84,24 @@
 
       <div class="container section">
         <div class="section-head">
-          <h2>How Intern Works</h2>
-          <p>Built for mobile speed, verified academic merit, and direct employer hiring.</p>
+          <h2>How intern Works</h2>
+          <p>Simple mobile uploads, verified academic averages, and smart candidate ranking.</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <div class="icon-box">01</div>
-            <h3>Instant Institution Detection</h3>
-            <p>Enter your public university or TVET email/student number. Private colleges and personal emails are automatically blocked.</p>
+            <h3>Public Campus &amp; Faculty Selection</h3>
+            <p>Choose from all 26 public universities or 50 public TVET colleges, select your faculty or programme, and verify with your student ID/email.</p>
           </div>
           <div class="card">
             <div class="icon-box">02</div>
             <h3>3-Month Auto-CV Updates</h3>
-            <p>Snap or upload PDFs/images of your latest transcript, WIL, certificates, and extramurals every 3 months to track grade growth.</p>
+            <p>Upload PDFs or phone photos of your transcript, WIL, certificates, and extramurals every 3 months to track grade growth.</p>
           </div>
           <div class="card">
             <div class="icon-box">03</div>
             <h3>Smart Employer Ranking</h3>
-            <p>Companies filter by campus, course, and average %. Top-performing students who passed all modules appear first.</p>
+            <p>Companies filter by campus, faculty/programme, and average %. Top students who passed all modules appear first.</p>
           </div>
         </div>
       </div>
@@ -112,25 +111,205 @@
     <section id="tab-student" class="tab-panel">
       <div class="container section">
         <div class="section-head">
-          <span class="pill-green">Government Public Institutions Only</span>
+          <span class="pill-dark">Government Public Institutions Only</span>
           <h2>Student Registration &amp; Auto-CV Builder</h2>
-          <p>Register with your student number or institutional email to detect your campus and qualification automatically.</p>
+          <p>Select your public university or TVET college, choose your faculty or programme, and verify your student number or institutional email.</p>
         </div>
 
-        <!-- Step 1: Verification & Registration -->
+        <div id="studentNotificationsBox" class="card notification-card hidden">
+          <h3>Your Company Interest &amp; Interview Invites</h3>
+          <div id="studentNotificationsList"></div>
+        </div>
+
+        <!-- Step 1: Verification & Institution/Faculty/Programme Selection -->
         <div class="card form-card">
-          <h3>Step 1: Institutional Verification</h3>
+          <h3>Step 1: Institution, Faculty / Programme &amp; Student Verification</h3>
           <form id="studentRegForm" novalidate>
+            <div class="field">
+              <label>1. Select Institution Type *</label>
+              <div class="role-switch-3" style="grid-template-columns: repeat(2, 1fr); max-width: 460px;">
+                <button type="button" class="role-tab inst-type-tab active" data-inst-type="university">
+                  Public University (26)
+                </button>
+                <button type="button" class="role-tab inst-type-tab" data-inst-type="tvet">
+                  Public TVET College (50)
+                </button>
+              </div>
+            </div>
+
+            <!-- UNIVERSITY SELECTION & FACULTY -->
+            <div id="universitySelectGroup">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="universityInput">Type or Choose Your Public University *</label>
+                  <input
+                    type="text"
+                    id="universityInput"
+                    list="saUniversitiesList"
+                    placeholder="Start typing e.g. University of Johannesburg, VUT, TUT, Wits..."
+                  />
+                  <datalist id="saUniversitiesList">
+                    <option value="Cape Peninsula University of Technology (CPUT)"></option>
+                    <option value="Central University of Technology, Free State (CUT)"></option>
+                    <option value="Durban University of Technology (DUT)"></option>
+                    <option value="Mangosuthu University of Technology (MUT)"></option>
+                    <option value="Nelson Mandela University (NMU)"></option>
+                    <option value="North-West University (NWU)"></option>
+                    <option value="Rhodes University (RU)"></option>
+                    <option value="Sefako Makgatho Health Sciences University (SMU)"></option>
+                    <option value="Sol Plaatje University (SPU)"></option>
+                    <option value="Stellenbosch University (SU)"></option>
+                    <option value="Tshwane University of Technology (TUT)"></option>
+                    <option value="University of Cape Town (UCT)"></option>
+                    <option value="University of Fort Hare (UFH)"></option>
+                    <option value="University of Johannesburg (UJ)"></option>
+                    <option value="University of KwaZulu-Natal (UKZN)"></option>
+                    <option value="University of Limpopo (UL)"></option>
+                    <option value="University of Mpumalanga (UMP)"></option>
+                    <option value="University of Pretoria (UP)"></option>
+                    <option value="University of South Africa (UNISA)"></option>
+                    <option value="University of the Free State (UFS)"></option>
+                    <option value="University of the Western Cape (UWC)"></option>
+                    <option value="University of the Witwatersrand (Wits)"></option>
+                    <option value="University of Venda (Univen)"></option>
+                    <option value="University of Zululand (Unizulu)"></option>
+                    <option value="Vaal University of Technology (VUT)"></option>
+                    <option value="Walter Sisulu University (WSU)"></option>
+                  </datalist>
+                </div>
+
+                <div class="field">
+                  <label for="universityFaculty">Choose Your Main Faculty *</label>
+                  <select id="universityFaculty">
+                    <option value="">-- Select Your University Faculty --</option>
+                    <option value="Commerce, Economic & Management Sciences (Accounting, Finance, Economics, Business Management, Human Resources, Marketing, Public Administration)">
+                      Commerce, Economic &amp; Management Sciences (Accounting, Finance, Economics, Business Management, HR, Marketing, Public Admin)
+                    </option>
+                    <option value="Science & Information Technology (Computer Science, IT, Data Science, Mathematics, Physics, Chemistry, Biological Sciences, Environmental Sciences)">
+                      Science &amp; Information Technology (Computer Science, IT, Data Science, Mathematics, Physics, Chemistry, Biological &amp; Environmental Sciences)
+                    </option>
+                    <option value="Engineering & the Built Environment (Civil, Mechanical, Electrical, Chemical, Industrial, and Mining Engineering, Architecture, Quantity Surveying, Construction Management)">
+                      Engineering &amp; the Built Environment (Civil, Mechanical, Electrical, Chemical, Industrial &amp; Mining Engineering, Architecture, QS, Construction)
+                    </option>
+                    <option value="Health Sciences (Medicine, Nursing, Pharmacy, Dentistry, Physiotherapy, Occupational Therapy, Radiography, Public Health)">
+                      Health Sciences (Medicine, Nursing, Pharmacy, Dentistry, Physiotherapy, Occupational Therapy, Radiography, Public Health)
+                    </option>
+                    <option value="Humanities & Social Sciences (Psychology, Social Work, Sociology, Political Science, Languages, Media & Journalism, Performing & Visual Arts)">
+                      Humanities &amp; Social Sciences (Psychology, Social Work, Sociology, Political Science, Languages, Media &amp; Journalism, Performing &amp; Visual Arts)
+                    </option>
+                    <option value="Education (Foundation Phase, Intermediate Phase, Senior & FET Teaching, Educational Management)">
+                      Education (Foundation Phase, Intermediate Phase, Senior &amp; FET Teaching, Educational Management)
+                    </option>
+                    <option value="Law (LLB, Criminal Law, Commercial Law, Constitutional & International Law)">
+                      Law (LLB, Criminal Law, Commercial Law, Constitutional &amp; International Law)
+                    </option>
+                    <option value="Agriculture & Natural Sciences (Agronomy, Animal Science, Food Science, Forestry, Veterinary Science)">
+                      Agriculture &amp; Natural Sciences (Agronomy, Animal Science, Food Science, Forestry, Veterinary Science)
+                    </option>
+                    <option value="Theology & Religion (Biblical Studies, Practical Theology, Ministry, Religious Studies)">
+                      Theology &amp; Religion (Biblical Studies, Practical Theology, Ministry, Religious Studies)
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- TVET COLLEGE SELECTION & PROGRAMME -->
+            <div id="tvetSelectGroup" class="hidden">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="tvetInput">Type or Choose Your Public TVET College (All 50 Colleges) *</label>
+                  <input
+                    type="text"
+                    id="tvetInput"
+                    list="saTvetList"
+                    placeholder="Start typing e.g. Ekurhuleni West, Gert Sibande, Motheo, Northlink..."
+                  />
+                  <datalist id="saTvetList">
+                    <option value="Central Johannesburg TVET College (Gauteng)"></option>
+                    <option value="Ekurhuleni East TVET College (Gauteng)"></option>
+                    <option value="Ekurhuleni West TVET College (Gauteng)"></option>
+                    <option value="Sedibeng TVET College (Gauteng)"></option>
+                    <option value="South West Gauteng TVET College (Gauteng)"></option>
+                    <option value="Tshwane North TVET College (Gauteng)"></option>
+                    <option value="Tshwane South TVET College (Gauteng)"></option>
+                    <option value="Western TVET College / Westcol (Gauteng)"></option>
+                    <option value="Coastal KZN TVET College (KwaZulu-Natal)"></option>
+                    <option value="Elangeni TVET College (KwaZulu-Natal)"></option>
+                    <option value="Esayidi TVET College (KwaZulu-Natal)"></option>
+                    <option value="Majuba TVET College (KwaZulu-Natal)"></option>
+                    <option value="Mnambithi TVET College (KwaZulu-Natal)"></option>
+                    <option value="Mthashana TVET College (KwaZulu-Natal)"></option>
+                    <option value="Thekwini TVET College (KwaZulu-Natal)"></option>
+                    <option value="Umfolozi TVET College (KwaZulu-Natal)"></option>
+                    <option value="Umgungundlovu TVET College (KwaZulu-Natal)"></option>
+                    <option value="Buffalo City TVET College (Eastern Cape)"></option>
+                    <option value="Eastcape Midlands TVET College (Eastern Cape)"></option>
+                    <option value="Ikhala TVET College (Eastern Cape)"></option>
+                    <option value="Ingwe TVET College (Eastern Cape)"></option>
+                    <option value="King Hintsa TVET College (Eastern Cape)"></option>
+                    <option value="King Sabata Dalindyebo TVET College (Eastern Cape)"></option>
+                    <option value="Lovedale TVET College (Eastern Cape)"></option>
+                    <option value="Port Elizabeth TVET College (Eastern Cape)"></option>
+                    <option value="Boland TVET College (Western Cape)"></option>
+                    <option value="College of Cape Town for TVET (Western Cape)"></option>
+                    <option value="False Bay TVET College (Western Cape)"></option>
+                    <option value="Northlink TVET College (Western Cape)"></option>
+                    <option value="South Cape TVET College (Western Cape)"></option>
+                    <option value="West Coast TVET College (Western Cape)"></option>
+                    <option value="Capricorn TVET College (Limpopo)"></option>
+                    <option value="Lephalale TVET College (Limpopo)"></option>
+                    <option value="Letaba TVET College (Limpopo)"></option>
+                    <option value="Mopani South East TVET College (Limpopo)"></option>
+                    <option value="Sekhukhune TVET College (Limpopo)"></option>
+                    <option value="Vhembe TVET College (Limpopo)"></option>
+                    <option value="Waterberg TVET College (Limpopo)"></option>
+                    <option value="Ehlanzeni TVET College (Mpumalanga)"></option>
+                    <option value="Gert Sibande TVET College (Mpumalanga)"></option>
+                    <option value="Nkangala TVET College (Mpumalanga)"></option>
+                    <option value="Orbit TVET College (North West)"></option>
+                    <option value="Taletso TVET College (North West)"></option>
+                    <option value="Vuselela TVET College (North West)"></option>
+                    <option value="Flavius Mareka TVET College (Free State)"></option>
+                    <option value="Goldfields TVET College (Free State)"></option>
+                    <option value="Maluti TVET College (Free State)"></option>
+                    <option value="Motheo TVET College (Free State)"></option>
+                    <option value="Northern Cape Rural TVET College (Northern Cape)"></option>
+                    <option value="Northern Cape Urban TVET College (Northern Cape)"></option>
+                  </datalist>
+                </div>
+
+                <div class="field">
+                  <label for="tvetProgramme">Choose Your TVET Programme *</label>
+                  <select id="tvetProgramme">
+                    <option value="">-- Select Your TVET Programme --</option>
+                    <option value="NC(V) Programmes (Levels 2–4) — Three-year vocational courses covering IT, engineering, hospitality, finance, and office administration">
+                      NC(V) Programmes (Levels 2–4) — IT, engineering, hospitality, finance, and office administration
+                    </option>
+                    <option value="Report 191 / NATED (N1–N6) — Trimester or semester theory courses in business, utility, and engineering fields paired with workplace experience">
+                      Report 191 / NATED (N1–N6) — Business, utility, and engineering fields with workplace experience
+                    </option>
+                    <option value="Occupational & Trade Qualifications — Practical, SETA- and QCTO-accredited training for trades like electricians, plumbers, and IT technicians">
+                      Occupational &amp; Trade Qualifications — SETA &amp; QCTO trades (electricians, plumbers, IT technicians)
+                    </option>
+                    <option value="Adult Basic Education & Second-Chance Matric — Foundational literacy, numeracy, and senior certificate catch-up programmes">
+                      Adult Basic Education &amp; Second-Chance Matric — Literacy, numeracy &amp; senior certificate catch-up
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
             <div class="form-grid">
               <div class="field">
                 <label for="studentIdentifier">Student Number OR Institutional Email *</label>
                 <input
                   type="text"
                   id="studentIdentifier"
-                  placeholder="e.g. 22104589@edu.vut.ac.za or TUT20248812"
+                  placeholder="e.g. 22104589@edu.vut.ac.za or 22104589"
                   required
                 />
-                <small class="hint">Try: <code>221045@edu.vut.ac.za</code>, <code>219884@ump.ac.za</code>, or <code>EWC20251104</code></small>
+                <small class="hint">Public university (<code>.ac.za</code>) or TVET college (<code>.edu.za</code>) email or student number.</small>
               </div>
 
               <div class="field">
@@ -139,33 +318,33 @@
               </div>
             </div>
 
-            <!-- Auto-Detection Banner -->
-            <div id="detectionBox" class="detection-box hidden"></div>
-
             <div class="form-grid">
               <div class="field">
-                <label for="detectedInstitution">Detected Public University / TVET College</label>
-                <input type="text" id="detectedInstitution" readonly placeholder="Auto-detected from student ID/email" />
+                <label for="studentPhone">Cellphone / WhatsApp Number (for Interview Invites) *</label>
+                <input type="tel" id="studentPhone" placeholder="e.g. 072 123 4567" required />
               </div>
 
               <div class="field">
-                <label for="detectedCourse">Detected Course / Qualification</label>
-                <input type="text" id="detectedCourse" placeholder="Auto-detected (or confirm your qualification)" />
+                <label for="detectedCourse">Specific Qualification / Course Title *</label>
+                <input type="text" id="detectedCourse" placeholder="e.g. BSc Computer Science / N6 Electrical Engineering" required />
               </div>
             </div>
 
-            <button type="submit" class="btn btn-green">Verify &amp; Activate Student Profile</button>
+            <input type="hidden" id="detectedInstitution" />
+            <div id="detectionBox" class="detection-box hidden"></div>
+
+            <button type="submit" class="btn btn-dark">Verify &amp; Activate Student Profile</button>
           </form>
         </div>
 
         <!-- Step 2: 3-Month Academic & Portfolio Builder -->
-        <div class="two-col-layout" id="cvWorkspace">
+        <div class="two-col-layout">
           <div class="card">
             <div class="card-title-row">
               <h3>Step 2: 3-Month Progress &amp; Uploads</h3>
-              <span class="cycle-badge">Next Update Due: 90 Days</span>
+              <span class="cycle-badge">Update Cycle: Every 3 Months</span>
             </div>
-            <p class="sub-text">Upload PDFs or phone photos of your latest documents to recalculate your average and update your CV.</p>
+            <p class="sub-text">Upload PDFs or phone photos of your latest results and certificates to recalculate your average and rebuild your CV.</p>
 
             <form id="quarterlyUpdateForm">
               <div class="form-grid">
@@ -192,19 +371,19 @@
 
               <div class="upload-grid">
                 <label class="upload-tile">
-                  <span>📄 Academic Transcript (PDF / Image)</span>
+                  <span>Academic Transcript (PDF / Photo)</span>
                   <input type="file" id="transcriptFile" accept=".pdf,image/*" capture="environment" />
                   <small id="transcriptName">Tap to upload or take photo</small>
                 </label>
 
                 <label class="upload-tile">
-                  <span>🛠️ Practical / WIL / Internship Proof</span>
+                  <span>Practical / WIL / Internship Proof</span>
                   <input type="file" id="wilFile" accept=".pdf,image/*" capture="environment" />
                   <small id="wilName">Tap to upload or take photo</small>
                 </label>
 
                 <label class="upload-tile">
-                  <span>🏆 Certificates &amp; Achievements</span>
+                  <span>Certificates &amp; Achievements</span>
                   <input type="file" id="certFile" accept=".pdf,image/*" capture="environment" />
                   <small id="certName">Tap to upload or take photo</small>
                 </label>
@@ -212,27 +391,27 @@
 
               <div class="field">
                 <label for="wilDetails">Practical Work / WIL / Internship Experience</label>
-                <textarea id="wilDetails" rows="2" placeholder="e.g. 6-month WIL IT Support Technician at Mpumalanga Provincial Dept"></textarea>
+                <textarea id="wilDetails" rows="2" placeholder="e.g. 6-month WIL IT Support Technician"></textarea>
               </div>
 
               <div class="field">
                 <label for="extramuralsInput">Extramurals, Leadership, Sports, Volunteering &amp; Projects</label>
-                <textarea id="extramuralsInput" rows="2" placeholder="e.g. Hackathon Winner 2026, Enactus Society Treasurer, University Netball Team"></textarea>
+                <textarea id="extramuralsInput" rows="2" placeholder="e.g. Hackathon Winner 2026, Enactus Treasurer, Netball Captain"></textarea>
               </div>
 
               <div class="field">
-                <label for="skillsInput">Key Technical &amp; Practical Skills (comma-separated)</label>
-                <input type="text" id="skillsInput" placeholder="e.g. Software Engineering, Python, SQL, Networking, Financial Accounting" />
+                <label for="skillsInput">Key Skills (comma-separated)</label>
+                <input type="text" id="skillsInput" placeholder="e.g. Software Engineering, Python, SQL, Accounting" />
               </div>
 
-              <button type="submit" class="btn btn-gold full-width">Save 3-Month Update &amp; Rebuild CV</button>
+              <button type="submit" class="btn btn-dark full-width">Save 3-Month Update &amp; Rebuild CV</button>
             </form>
 
             <hr class="divider" />
 
             <!-- Step 3: Institutional Reference Verification -->
             <h3>Step 3: Institutional Reference Verification</h3>
-            <p class="sub-text">Only official Lecturer, Head of Department (HOD), or Dean emails from your institution are accepted.</p>
+            <p class="sub-text">Only official Lecturer, Head of Department (HOD), or Dean institutional emails are accepted.</p>
             <form id="referenceForm">
               <div class="form-grid">
                 <div class="field">
@@ -252,18 +431,19 @@
                 <label for="refEmail">Institutional Email Address *</label>
                 <input type="email" id="refEmail" placeholder="e.g. skhumalo@vut.ac.za" required />
               </div>
-              <button type="submit" class="btn btn-green">Verify &amp; Attach Reference</button>
+              <button type="submit" class="btn btn-mid">Verify &amp; Attach Reference</button>
               <p id="refFeedback" class="feedback-msg"></p>
             </form>
           </div>
 
           <!-- Live Auto-Built CV Preview -->
-          <aside class="card cv-preview" id="liveCvPreview">
+          <aside class="card cv-preview">
             <div class="cv-banner">
               <div>
                 <span class="cv-label">AUTO-GENERATED VERIFIED CV</span>
                 <h3 id="cvName">Your Name</h3>
                 <p id="cvInstitution">Public University / TVET College</p>
+                <p id="cvFacultyOrProg" class="cv-course">Faculty / Programme</p>
                 <p id="cvCourse" class="cv-course">Qualification / Course</p>
               </div>
               <div class="cv-score-box">
@@ -310,30 +490,105 @@
     <section id="tab-employer" class="tab-panel">
       <div class="container section">
         <div class="section-head">
-          <span class="pill-gold">Smart Merit-First Ranking</span>
+          <span class="pill-dark">Smart Merit-First Ranking</span>
           <h2>Employer Talent Search</h2>
-          <p>Filter verified public university and TVET students. Top candidates who passed all modules with the highest averages rank first.</p>
+          <p>Top candidates who passed all modules with the highest average percentages rank first automatically.</p>
         </div>
 
-        <!-- Search Filter Bar -->
+        <div id="companyStatusBanner" class="card status-banner"></div>
+
         <div class="card filter-card">
           <div class="filter-grid">
             <div class="field">
               <label for="filterInstitution">University / TVET College</label>
               <select id="filterInstitution">
-                <option value="ALL">All Public Universities &amp; TVETs</option>
-                <option value="Vaal University of Technology (VUT)">Vaal University of Technology (VUT)</option>
-                <option value="University of Mpumalanga (UMP)">University of Mpumalanga (UMP)</option>
-                <option value="Tshwane University of Technology (TUT)">Tshwane University of Technology (TUT)</option>
-                <option value="Ekurhuleni West TVET College (EWC)">Ekurhuleni West TVET College (EWC)</option>
-                <option value="University of Johannesburg (UJ)">University of Johannesburg (UJ)</option>
-                <option value="Gert Sibande TVET College">Gert Sibande TVET College</option>
+                <option value="ALL">All 26 Public Universities &amp; 50 TVETs</option>
+                <optgroup label="Public Universities (26)">
+                  <option value="Cape Peninsula University of Technology (CPUT)">Cape Peninsula University of Technology (CPUT)</option>
+                  <option value="Central University of Technology, Free State (CUT)">Central University of Technology, Free State (CUT)</option>
+                  <option value="Durban University of Technology (DUT)">Durban University of Technology (DUT)</option>
+                  <option value="Mangosuthu University of Technology (MUT)">Mangosuthu University of Technology (MUT)</option>
+                  <option value="Nelson Mandela University (NMU)">Nelson Mandela University (NMU)</option>
+                  <option value="North-West University (NWU)">North-West University (NWU)</option>
+                  <option value="Rhodes University (RU)">Rhodes University (RU)</option>
+                  <option value="Sefako Makgatho Health Sciences University (SMU)">Sefako Makgatho Health Sciences University (SMU)</option>
+                  <option value="Sol Plaatje University (SPU)">Sol Plaatje University (SPU)</option>
+                  <option value="Stellenbosch University (SU)">Stellenbosch University (SU)</option>
+                  <option value="Tshwane University of Technology (TUT)">Tshwane University of Technology (TUT)</option>
+                  <option value="University of Cape Town (UCT)">University of Cape Town (UCT)</option>
+                  <option value="University of Fort Hare (UFH)">University of Fort Hare (UFH)</option>
+                  <option value="University of Johannesburg (UJ)">University of Johannesburg (UJ)</option>
+                  <option value="University of KwaZulu-Natal (UKZN)">University of KwaZulu-Natal (UKZN)</option>
+                  <option value="University of Limpopo (UL)">University of Limpopo (UL)</option>
+                  <option value="University of Mpumalanga (UMP)">University of Mpumalanga (UMP)</option>
+                  <option value="University of Pretoria (UP)">University of Pretoria (UP)</option>
+                  <option value="University of South Africa (UNISA)">University of South Africa (UNISA)</option>
+                  <option value="University of the Free State (UFS)">University of the Free State (UFS)</option>
+                  <option value="University of the Western Cape (UWC)">University of the Western Cape (UWC)</option>
+                  <option value="University of the Witwatersrand (Wits)">University of the Witwatersrand (Wits)</option>
+                  <option value="University of Venda (Univen)">University of Venda (Univen)</option>
+                  <option value="University of Zululand (Unizulu)">University of Zululand (Unizulu)</option>
+                  <option value="Vaal University of Technology (VUT)">Vaal University of Technology (VUT)</option>
+                  <option value="Walter Sisulu University (WSU)">Walter Sisulu University (WSU)</option>
+                </optgroup>
+                <optgroup label="Public TVET Colleges (50)">
+                  <option value="Central Johannesburg TVET College (Gauteng)">Central Johannesburg TVET College (Gauteng)</option>
+                  <option value="Ekurhuleni East TVET College (Gauteng)">Ekurhuleni East TVET College (Gauteng)</option>
+                  <option value="Ekurhuleni West TVET College (Gauteng)">Ekurhuleni West TVET College (Gauteng)</option>
+                  <option value="Sedibeng TVET College (Gauteng)">Sedibeng TVET College (Gauteng)</option>
+                  <option value="South West Gauteng TVET College (Gauteng)">South West Gauteng TVET College (Gauteng)</option>
+                  <option value="Tshwane North TVET College (Gauteng)">Tshwane North TVET College (Gauteng)</option>
+                  <option value="Tshwane South TVET College (Gauteng)">Tshwane South TVET College (Gauteng)</option>
+                  <option value="Western TVET College / Westcol (Gauteng)">Western TVET College / Westcol (Gauteng)</option>
+                  <option value="Coastal KZN TVET College (KwaZulu-Natal)">Coastal KZN TVET College (KwaZulu-Natal)</option>
+                  <option value="Elangeni TVET College (KwaZulu-Natal)">Elangeni TVET College (KwaZulu-Natal)</option>
+                  <option value="Esayidi TVET College (KwaZulu-Natal)">Esayidi TVET College (KwaZulu-Natal)</option>
+                  <option value="Majuba TVET College (KwaZulu-Natal)">Majuba TVET College (KwaZulu-Natal)</option>
+                  <option value="Mnambithi TVET College (KwaZulu-Natal)">Mnambithi TVET College (KwaZulu-Natal)</option>
+                  <option value="Mthashana TVET College (KwaZulu-Natal)">Mthashana TVET College (KwaZulu-Natal)</option>
+                  <option value="Thekwini TVET College (KwaZulu-Natal)">Thekwini TVET College (KwaZulu-Natal)</option>
+                  <option value="Umfolozi TVET College (KwaZulu-Natal)">Umfolozi TVET College (KwaZulu-Natal)</option>
+                  <option value="Umgungundlovu TVET College (KwaZulu-Natal)">Umgungundlovu TVET College (KwaZulu-Natal)</option>
+                  <option value="Buffalo City TVET College (Eastern Cape)">Buffalo City TVET College (Eastern Cape)</option>
+                  <option value="Eastcape Midlands TVET College (Eastern Cape)">Eastcape Midlands TVET College (Eastern Cape)</option>
+                  <option value="Ikhala TVET College (Eastern Cape)">Ikhala TVET College (Eastern Cape)</option>
+                  <option value="Ingwe TVET College (Eastern Cape)">Ingwe TVET College (Eastern Cape)</option>
+                  <option value="King Hintsa TVET College (Eastern Cape)">King Hintsa TVET College (Eastern Cape)</option>
+                  <option value="King Sabata Dalindyebo TVET College (Eastern Cape)">King Sabata Dalindyebo TVET College (Eastern Cape)</option>
+                  <option value="Lovedale TVET College (Eastern Cape)">Lovedale TVET College (Eastern Cape)</option>
+                  <option value="Port Elizabeth TVET College (Eastern Cape)">Port Elizabeth TVET College (Eastern Cape)</option>
+                  <option value="Boland TVET College (Western Cape)">Boland TVET College (Western Cape)</option>
+                  <option value="College of Cape Town for TVET (Western Cape)">College of Cape Town for TVET (Western Cape)</option>
+                  <option value="False Bay TVET College (Western Cape)">False Bay TVET College (Western Cape)</option>
+                  <option value="Northlink TVET College (Western Cape)">Northlink TVET College (Western Cape)</option>
+                  <option value="South Cape TVET College (Western Cape)">South Cape TVET College (Western Cape)</option>
+                  <option value="West Coast TVET College (Western Cape)">West Coast TVET College (Western Cape)</option>
+                  <option value="Capricorn TVET College (Limpopo)">Capricorn TVET College (Limpopo)</option>
+                  <option value="Lephalale TVET College (Limpopo)">Lephalale TVET College (Limpopo)</option>
+                  <option value="Letaba TVET College (Limpopo)">Letaba TVET College (Limpopo)</option>
+                  <option value="Mopani South East TVET College (Limpopo)">Mopani South East TVET College (Limpopo)</option>
+                  <option value="Sekhukhune TVET College (Limpopo)">Sekhukhune TVET College (Limpopo)</option>
+                  <option value="Vhembe TVET College (Limpopo)">Vhembe TVET College (Limpopo)</option>
+                  <option value="Waterberg TVET College (Limpopo)">Waterberg TVET College (Limpopo)</option>
+                  <option value="Ehlanzeni TVET College (Mpumalanga)">Ehlanzeni TVET College (Mpumalanga)</option>
+                  <option value="Gert Sibande TVET College (Mpumalanga)">Gert Sibande TVET College (Mpumalanga)</option>
+                  <option value="Nkangala TVET College (Mpumalanga)">Nkangala TVET College (Mpumalanga)</option>
+                  <option value="Orbit TVET College (North West)">Orbit TVET College (North West)</option>
+                  <option value="Taletso TVET College (North West)">Taletso TVET College (North West)</option>
+                  <option value="Vuselela TVET College (North West)">Vuselela TVET College (North West)</option>
+                  <option value="Flavius Mareka TVET College (Free State)">Flavius Mareka TVET College (Free State)</option>
+                  <option value="Goldfields TVET College (Free State)">Goldfields TVET College (Free State)</option>
+                  <option value="Maluti TVET College (Free State)">Maluti TVET College (Free State)</option>
+                  <option value="Motheo TVET College (Free State)">Motheo TVET College (Free State)</option>
+                  <option value="Northern Cape Rural TVET College (Northern Cape)">Northern Cape Rural TVET College (Northern Cape)</option>
+                  <option value="Northern Cape Urban TVET College (Northern Cape)">Northern Cape Urban TVET College (Northern Cape)</option>
+                </optgroup>
               </select>
             </div>
 
             <div class="field">
-              <label for="filterCourse">Course / Qualification</label>
-              <input type="text" id="filterCourse" placeholder="e.g. Software Engineering, IT, Accounting" />
+              <label for="filterCourse">Faculty / Programme / Course</label>
+              <input type="text" id="filterCourse" placeholder="e.g. Science & IT, Engineering, NC(V), NATED" />
             </div>
 
             <div class="field">
@@ -352,80 +607,210 @@
               <input type="checkbox" id="filterPassedAll" />
               <span>Only show candidates who passed all modules</span>
             </label>
-            <div class="plan-toggle">
-              <span>Employer Access Mode:</span>
-              <select id="employerTierSelect">
-                <option value="standard">Standard (3.5 — Single Institution)</option>
-                <option value="premium" selected>Premium (3.5 — Full CV &amp; Direct Contact)</option>
-              </select>
-            </div>
+            <button class="btn btn-dark btn-sm" data-tab="pricing">Submit Payment / Upgrade Access</button>
           </div>
         </div>
 
-        <!-- Ranked Results -->
         <div id="searchSummaryBar" class="search-summary"></div>
         <div id="candidateResults" class="results-stack"></div>
       </div>
     </section>
 
-    <!-- ==================== PRICING TAB ==================== -->
+    <!-- ==================== PRICING & ABSA EFT PAYMENT TAB ==================== -->
     <section id="tab-pricing" class="tab-panel">
       <div class="container section">
         <div class="section-head">
-          <span class="pill-green">Transparent Employer Access</span>
-          <h2>Simple, Affordable Hiring Plans</h2>
-          <p>Students register and build their verified CVs for free. Companies pay only when searching and recruiting verified talent.</p>
-          <div class="currency-switch">
-            <label for="currencyUnit">Display Unit:</label>
-            <select id="currencyUnit">
-              <option value="3.5">3.5 (Standard Unit)</option>
-              <option value="R 3.50">R 3.50 (ZAR)</option>
-              <option value="$ 3.50">$ 3.50 (USD)</option>
-            </select>
-          </div>
+          <span class="pill-dark">Direct ABSA EFT Payment &amp; Approval</span>
+          <h2>Employer Plans &amp; Payment</h2>
+          <p>Students register for free. Companies pay directly into the official ABSA account below and upload proof for approval.</p>
         </div>
 
         <div class="pricing-grid">
           <div class="card price-card">
             <span class="tier-tag">Students</span>
             <h3>Free Forever</h3>
-            <div class="price-fig">0</div>
-            <p class="price-desc">Full access for verified South African public university and TVET students.</p>
+            <div class="price-fig">R0</div>
+            <p class="price-desc">Full access for South African public university and TVET students.</p>
             <ul class="check-list">
-              <li>Automatic public institution &amp; course detection</li>
-              <li>Auto-built CV with 3-month transcript &amp; WIL uploads</li>
+              <li>All 26 public universities &amp; 50 public TVETs</li>
+              <li>Auto-CV builder with 3-month uploads</li>
               <li>Grade average &amp; improvement tracker</li>
-              <li>Verified Lecturer, HOD, or Dean references</li>
+              <li>Verified institutional references &amp; interview alerts</li>
             </ul>
-            <button class="btn btn-green full-width" data-tab="student">Register as Student</button>
+            <button class="btn btn-mid full-width" data-tab="student">Register as Student</button>
           </div>
 
           <div class="card price-card">
-            <span class="tier-tag">Standard Employer</span>
+            <span class="tier-tag">Standard (Middleman Service)</span>
             <h3>Single Campus Search</h3>
-            <div class="price-fig dynamic-price">3.5</div>
-            <p class="price-desc">Search and view ranked students from one university or TVET college of your choice.</p>
+            <div class="price-fig">R3,500</div>
+            <p class="price-desc">Search 1 university/college of your choice. We act as the middleman to connect you with shortlisted students.</p>
             <ul class="check-list">
-              <li>Select 1 public university or TVET college</li>
-              <li>Smart merit ranking by average % &amp; pass rate</li>
-              <li>Filter by course, skills, practicals, and extramurals</li>
-              <li>View verified academic averages &amp; reference badges</li>
+              <li>Search students from 1 selected campus</li>
+              <li>Smart ranking by average % &amp; pass rate</li>
+              <li>Express interest &amp; request interviews via intern</li>
+              <li>Requires Owner Admin payment approval</li>
             </ul>
-            <button class="btn btn-outline-green full-width" data-tab="employer">Start Standard Search</button>
+            <button class="btn btn-outline-dark full-width select-plan-btn" data-plan="Standard">Select Standard (R3,500)</button>
           </div>
 
           <div class="card price-card featured-price">
-            <span class="tier-tag gold-tag">Premium Employer</span>
-            <h3>All-Access &amp; Direct Hire</h3>
-            <div class="price-fig dynamic-price">3.5</div>
-            <p class="price-desc">Advanced nationwide search, full CV access, and direct contact with top-ranked candidates.</p>
+            <span class="tier-tag dark-tag">Premium (Direct Contact)</span>
+            <h3>Full CV &amp; Direct Contact</h3>
+            <div class="price-fig">R5,000</div>
+            <p class="price-desc">Advanced search across all campuses, full CV access, and direct student phone/email contacts without a middleman.</p>
             <ul class="check-list">
-              <li>Search across all 26 public universities &amp; 50 TVETs</li>
-              <li>Full downloadable CV, transcripts &amp; WIL evidence</li>
-              <li>Direct email &amp; phone contact with top-ranked students</li>
-              <li>Priority shortlist export for graduate &amp; WIL intake</li>
+              <li>Search all 26 public universities &amp; 50 TVETs</li>
+              <li>Full CV, transcripts &amp; reference details unlocked</li>
+              <li>Direct student email &amp; phone contacts immediately</li>
+              <li>Requires Owner Admin payment approval</li>
             </ul>
-            <button class="btn btn-gold full-width" data-tab="employer">Unlock Premium Search</button>
+            <button class="btn btn-dark full-width select-plan-btn" data-plan="Premium">Select Premium (R5,000)</button>
+          </div>
+        </div>
+
+        <!-- ABSA EFT Payment & Proof Submission Box -->
+        <div class="card payment-box" id="paymentSection">
+          <div class="two-col-layout">
+            <div>
+              <span class="pill-dark">Official Banking Details</span>
+              <h3>Pay via ABSA EFT</h3>
+              <p class="sub-text">Make your EFT payment directly to the account below, then submit your company details and Proof of Payment on the right.</p>
+              <div class="bank-details-card">
+                <p><strong>Bank:</strong> ABSA Bank</p>
+                <p><strong>Account Number:</strong> <span class="acct-num">4109783761</span></p>
+                <p><strong>Standard Plan:</strong> R3,500 (1 Campus + Middleman)</p>
+                <p><strong>Premium Plan:</strong> R5,000 (All Campuses + Direct Contact)</p>
+                <p><strong>Reference:</strong> Use your Company Name (e.g. <code>MTN-INTERN</code>)</p>
+              </div>
+            </div>
+
+            <div>
+              <h3>Submit Proof of Payment</h3>
+              <form id="companyPaymentForm">
+                <div class="field">
+                  <label for="payCompanyName">Company Name *</label>
+                  <input type="text" id="payCompanyName" required placeholder="e.g. MTN South Africa" />
+                </div>
+
+                <div class="field">
+                  <label for="payCompanyEmail">Company Email *</label>
+                  <input type="email" id="payCompanyEmail" required placeholder="e.g. recruitment@mtn.co.za" />
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="payPlanTier">Plan Paid For *</label>
+                    <select id="payPlanTier">
+                      <option value="Standard">Standard (R3,500 — 1 Campus + Middleman)</option>
+                      <option value="Premium">Premium (R5,000 — All Campuses + Direct Contact)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="payCampusChoice">Chosen Campus (for Standard)</label>
+                    <input
+                      type="text"
+                      id="payCampusChoice"
+                      list="allInstitutionsDatalist"
+                      placeholder="Type university or TVET college..."
+                    />
+                    <datalist id="allInstitutionsDatalist">
+                      <option value="Cape Peninsula University of Technology (CPUT)"></option>
+                      <option value="Central University of Technology, Free State (CUT)"></option>
+                      <option value="Durban University of Technology (DUT)"></option>
+                      <option value="Mangosuthu University of Technology (MUT)"></option>
+                      <option value="Nelson Mandela University (NMU)"></option>
+                      <option value="North-West University (NWU)"></option>
+                      <option value="Rhodes University (RU)"></option>
+                      <option value="Sefako Makgatho Health Sciences University (SMU)"></option>
+                      <option value="Sol Plaatje University (SPU)"></option>
+                      <option value="Stellenbosch University (SU)"></option>
+                      <option value="Tshwane University of Technology (TUT)"></option>
+                      <option value="University of Cape Town (UCT)"></option>
+                      <option value="University of Fort Hare (UFH)"></option>
+                      <option value="University of Johannesburg (UJ)"></option>
+                      <option value="University of KwaZulu-Natal (UKZN)"></option>
+                      <option value="University of Limpopo (UL)"></option>
+                      <option value="University of Mpumalanga (UMP)"></option>
+                      <option value="University of Pretoria (UP)"></option>
+                      <option value="University of South Africa (UNISA)"></option>
+                      <option value="University of the Free State (UFS)"></option>
+                      <option value="University of the Western Cape (UWC)"></option>
+                      <option value="University of the Witwatersrand (Wits)"></option>
+                      <option value="University of Venda (Univen)"></option>
+                      <option value="University of Zululand (Unizulu)"></option>
+                      <option value="Vaal University of Technology (VUT)"></option>
+                      <option value="Walter Sisulu University (WSU)"></option>
+                      <option value="Central Johannesburg TVET College (Gauteng)"></option>
+                      <option value="Ekurhuleni East TVET College (Gauteng)"></option>
+                      <option value="Ekurhuleni West TVET College (Gauteng)"></option>
+                      <option value="Sedibeng TVET College (Gauteng)"></option>
+                      <option value="South West Gauteng TVET College (Gauteng)"></option>
+                      <option value="Tshwane North TVET College (Gauteng)"></option>
+                      <option value="Tshwane South TVET College (Gauteng)"></option>
+                      <option value="Western TVET College / Westcol (Gauteng)"></option>
+                      <option value="Coastal KZN TVET College (KwaZulu-Natal)"></option>
+                      <option value="Elangeni TVET College (KwaZulu-Natal)"></option>
+                      <option value="Esayidi TVET College (KwaZulu-Natal)"></option>
+                      <option value="Majuba TVET College (KwaZulu-Natal)"></option>
+                      <option value="Mnambithi TVET College (KwaZulu-Natal)"></option>
+                      <option value="Mthashana TVET College (KwaZulu-Natal)"></option>
+                      <option value="Thekwini TVET College (KwaZulu-Natal)"></option>
+                      <option value="Umfolozi TVET College (KwaZulu-Natal)"></option>
+                      <option value="Umgungundlovu TVET College (KwaZulu-Natal)"></option>
+                      <option value="Buffalo City TVET College (Eastern Cape)"></option>
+                      <option value="Eastcape Midlands TVET College (Eastern Cape)"></option>
+                      <option value="Ikhala TVET College (Eastern Cape)"></option>
+                      <option value="Ingwe TVET College (Eastern Cape)"></option>
+                      <option value="King Hintsa TVET College (Eastern Cape)"></option>
+                      <option value="King Sabata Dalindyebo TVET College (Eastern Cape)"></option>
+                      <option value="Lovedale TVET College (Eastern Cape)"></option>
+                      <option value="Port Elizabeth TVET College (Eastern Cape)"></option>
+                      <option value="Boland TVET College (Western Cape)"></option>
+                      <option value="College of Cape Town for TVET (Western Cape)"></option>
+                      <option value="False Bay TVET College (Western Cape)"></option>
+                      <option value="Northlink TVET College (Western Cape)"></option>
+                      <option value="South Cape TVET College (Western Cape)"></option>
+                      <option value="West Coast TVET College (Western Cape)"></option>
+                      <option value="Capricorn TVET College (Limpopo)"></option>
+                      <option value="Lephalale TVET College (Limpopo)"></option>
+                      <option value="Letaba TVET College (Limpopo)"></option>
+                      <option value="Mopani South East TVET College (Limpopo)"></option>
+                      <option value="Sekhukhune TVET College (Limpopo)"></option>
+                      <option value="Vhembe TVET College (Limpopo)"></option>
+                      <option value="Waterberg TVET College (Limpopo)"></option>
+                      <option value="Ehlanzeni TVET College (Mpumalanga)"></option>
+                      <option value="Gert Sibande TVET College (Mpumalanga)"></option>
+                      <option value="Nkangala TVET College (Mpumalanga)"></option>
+                      <option value="Orbit TVET College (North West)"></option>
+                      <option value="Taletso TVET College (North West)"></option>
+                      <option value="Vuselela TVET College (North West)"></option>
+                      <option value="Flavius Mareka TVET College (Free State)"></option>
+                      <option value="Goldfields TVET College (Free State)"></option>
+                      <option value="Maluti TVET College (Free State)"></option>
+                      <option value="Motheo TVET College (Free State)"></option>
+                      <option value="Northern Cape Rural TVET College (Northern Cape)"></option>
+                      <option value="Northern Cape Urban TVET College (Northern Cape)"></option>
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="payBankRef">ABSA Payment Reference Used *</label>
+                  <input type="text" id="payBankRef" required placeholder="e.g. MTN-4109783761" />
+                </div>
+
+                <label class="upload-tile">
+                  <span>Upload Proof of Payment (PDF / Screenshot)</span>
+                  <input type="file" id="popFile" accept=".pdf,image/*" />
+                  <small id="popFileName">Tap to attach POP screenshot or PDF</small>
+                </label>
+
+                <button type="submit" class="btn btn-dark full-width" style="margin-top:12px;">Submit Payment for Approval</button>
+                <p id="paymentFeedback" class="feedback-msg"></p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -435,53 +820,71 @@
     <section id="tab-contact" class="tab-panel">
       <div class="container section">
         <div class="section-head">
-          <span class="pill-green">Support &amp; Partnerships</span>
-          <h2>Contact Intern</h2>
-          <p>Need help verifying your university/TVET domain, onboarding your company, or verifying a lecturer reference?</p>
+          <span class="pill-dark">Support &amp; Verification</span>
+          <h2>Contact intern</h2>
+          <p>Questions about student verification, company payments, or interview coordination? Send a message below.</p>
         </div>
 
         <div class="two-col-layout">
           <div class="card">
-            <h3>Send Us a Message</h3>
+            <h3>Send a Message</h3>
             <form id="contactForm">
               <div class="field">
                 <label for="contactName">Your Name / Company / Institution</label>
-                <input type="text" id="contactName" required placeholder="e.g. Sipho Dlamini / MTN Graduate Recruitment" />
+                <input type="text" id="contactName" required placeholder="e.g. Sipho Dlamini / MTN" />
               </div>
               <div class="field">
                 <label for="contactEmail">Email Address</label>
                 <input type="email" id="contactEmail" required placeholder="you@domain.co.za" />
               </div>
               <div class="field">
-                <label for="contactType">Inquiry Type</label>
-                <select id="contactType">
-                  <option value="Student Verification">Student Number / Institutional Email Support</option>
-                  <option value="Employer Account">Employer / Company Recruitment Access</option>
-                  <option value="University / TVET Partnership">University / TVET WIL Office Partnership</option>
-                </select>
-              </div>
-              <div class="field">
                 <label for="contactMessage">Message</label>
-                <textarea id="contactMessage" rows="4" required placeholder="How can we assist you?"></textarea>
+                <textarea id="contactMessage" rows="4" required placeholder="How can we help?"></textarea>
               </div>
-              <button type="submit" class="btn btn-green full-width">Send Message</button>
+              <button type="submit" class="btn btn-dark full-width">Send Message</button>
               <p id="contactFeedback" class="feedback-msg"></p>
             </form>
           </div>
 
-          <div class="card contact-info-card">
-            <h3>Verification &amp; Compliance Desk</h3>
-            <p><strong>Academic Verification:</strong> support@intern.ac.za</p>
-            <p><strong>Employer Onboarding:</strong> employers@intern.co.za</p>
-            <p><strong>Coverage:</strong> All 26 South African Public Universities &amp; 50 Public TVET Colleges</p>
+          <div class="card">
+            <h3>Platform Operations</h3>
+            <p><strong>EFT Banking:</strong> ABSA Account <code>4109783761</code></p>
+            <p><strong>Standard Plan:</strong> R3,500 (Middleman Interview Desk)</p>
+            <p><strong>Premium Plan:</strong> R5,000 (Direct Student Contacts)</p>
             <hr class="divider" />
-            <h4>Supported Email Domains</h4>
             <p class="sub-text">
-              Official student domains ending in <code>.ac.za</code> and <code>.edu.za</code> (including
-              <code>@ump.ac.za</code>, <code>@tut4life.ac.za</code>, <code>@edu.vut.ac.za</code>,
-              <code>@uj.ac.za</code>, <code>@unisa.ac.za</code>, <code>@ewc.edu.za</code>, and all DHET public TVET domains).
+              Standard companies connect through intern's managed interview desk. Approved Premium companies unlock full student CVs and direct contact information immediately.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER ADMIN TAB (ONLY VISIBLE WHEN LOGGED IN AS OWNER) ==================== -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-dark">Private Owner Dashboard</span>
+          <h2>Owner Management &amp; Middleman Desk</h2>
+          <p>Review ABSA EFT payments (R3,500 Standard / R5,000 Premium), approve company accounts, and relay interview invites to students.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-title-row">
+            <h3>1. Company EFT Payments &amp; Access Approvals (ABSA: 4109783761)</h3>
+            <span class="cycle-badge" id="paymentCountBadge">0 Payments</span>
+          </div>
+          <p class="sub-text">Verify that the payment reference matches your ABSA statement, then approve the company for Standard (R3,500) or Premium (R5,000) access.</p>
+          <div id="adminPaymentsList" class="results-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>2. Standard Company Middleman Queue (Student Notifications)</h3>
+            <span class="cycle-badge" id="relayCountBadge">0 Requests</span>
+          </div>
+          <p class="sub-text">When a Standard company likes a student or requests an interview, send the official notification to the student here.</p>
+          <div id="adminRelayList" class="results-stack"></div>
         </div>
       </div>
     </section>
@@ -490,19 +893,19 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 <strong>Intern</strong> — South African Student Merit &amp; Graduate Recruitment Platform.</p>
-      <p class="footer-note">Built for Public Universities, TVET Colleges &amp; Verified Employers.</p>
+      <p>&copy; 2026 <strong>intern</strong>. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Login Modal (Student & Company) -->
+  <!-- Login Modal (Student, Company, Owner Admin) -->
   <div id="loginModal" class="modal" aria-hidden="true">
     <div class="modal-content">
       <button id="closeLoginModal" class="close-btn" aria-label="Close">&times;</button>
-      <h3>Sign In to Intern</h3>
-      <div class="role-switch">
-        <button type="button" class="role-tab active" data-role="student">Student Login</button>
-        <button type="button" class="role-tab" data-role="company">Company Login</button>
+      <h3>Sign In to intern</h3>
+      <div class="role-switch-3">
+        <button type="button" class="role-tab active" data-role="student">Student</button>
+        <button type="button" class="role-tab" data-role="company">Company</button>
+        <button type="button" class="role-tab" data-role="admin">Owner Admin</button>
       </div>
 
       <form id="loginForm">
@@ -511,16 +914,16 @@
           <input type="text" id="loginIdentifier" required placeholder="e.g. 221045@edu.vut.ac.za" />
         </div>
         <div class="field">
-          <label for="loginPassword">Password / Access PIN</label>
-          <input type="password" id="loginPassword" required placeholder="Enter password" />
+          <label id="loginPassLabel" for="loginPassword">Password / PIN</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password or PIN" />
         </div>
-        <button type="submit" class="btn btn-green full-width">Continue</button>
+        <button type="submit" class="btn btn-dark full-width">Continue</button>
         <p id="loginFeedback" class="feedback-msg"></p>
       </form>
     </div>
   </div>
 
-  <!-- Candidate Full CV Modal (for Employers) -->
+  <!-- Candidate Full CV Modal (Premium Direct Contact) -->
   <div id="candidateModal" class="modal" aria-hidden="true">
     <div class="modal-content modal-lg">
       <button id="closeCandidateModal" class="close-btn" aria-label="Close">&times;</button>
@@ -528,6 +931,32 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Standard Middleman Interview Request Modal -->
+  <div id="middlemanModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeMiddlemanModal" class="close-btn" aria-label="Close">&times;</button>
+      <h3>Request Interview via intern</h3>
+      <p class="sub-text" id="middlemanTargetText">Send an interview invitation through our managed desk.</p>
+      <form id="middlemanForm">
+        <input type="hidden" id="mmCandidateId" />
+        <div class="field">
+          <label for="mmCompanyName">Your Company Name *</label>
+          <input type="text" id="mmCompanyName" required placeholder="e.g. MTN South Africa" />
+        </div>
+        <div class="field">
+          <label for="mmRoleTitle">Role / Internship Title *</label>
+          <input type="text" id="mmRoleTitle" required placeholder="e.g. Junior Software Engineering Intern" />
+        </div>
+        <div class="field">
+          <label for="mmMessage">Interview Details / Message *</label>
+          <textarea id="mmMessage" rows="3" required placeholder="e.g. We would like to invite you for an online interview on Tuesday at 10:00."></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark full-width">Send Request to intern Desk</button>
+        <p id="mmFeedback" class="feedback-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js?v=5"></script>
 </body>
 </html>
