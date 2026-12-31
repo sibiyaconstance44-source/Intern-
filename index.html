@@ -1,646 +1,532 @@
-:root {
-  --bg-cream: #fdf7f5;
-  --surface: #ffffff;
-  --surface-soft: #f4dbd8;
-  --ink: #2a0800;
-  --ink-muted: #6b4c45;
-  --accent: #5e1608;
-  --accent-dark: #2a0800;
-  --border: #e5c7c2;
-  --success-bg: #eef7f0;
-  --success-ink: #14532d;
-  --error-bg: #fef2f2;
-  --error-ink: #7f1d1d;
-  --radius: 14px;
-  --shadow: 0 10px 30px rgba(42, 8, 0, 0.08);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg-cream);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
-}
-
-a {
-  color: inherit;
-}
-
-code {
-  background: var(--surface-soft);
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 0.9em;
-}
-
-.container {
-  width: min(1140px, 100% - 32px);
-  margin: 0 auto;
-}
-
-.section {
-  padding: 48px 0;
-}
-
-.section-head {
-  margin-bottom: 28px;
-}
-
-.section-head h2 {
-  margin: 8px 0 6px;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  line-height: 1.2;
-}
-
-.section-head p,
-.sub-text {
-  color: var(--ink-muted);
-  margin: 0;
-}
-
-/* ==================== NAVBAR ==================== */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--accent-dark);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  flex-wrap: wrap;
-}
-
-.brand {
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.nav-tabs {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  background: transparent;
-  color: #f4dbd8;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.tab-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-
-.tab-btn.active {
-  background: #ffffff;
-  color: var(--accent-dark);
-}
-
-/* ==================== HERO ==================== */
-.hero {
-  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
-  color: #ffffff;
-  padding: 56px 0;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  gap: 28px;
-  align-items: center;
-}
-
-.hero-copy h1 {
-  margin: 14px 0;
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
-  line-height: 1.12;
-}
-
-.hero-copy p {
-  color: #f4dbd8;
-  max-width: 58ch;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 22px;
-}
-
-.trust-strip {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-  font-size: 0.92rem;
-  color: #f4dbd8;
-}
-
-.hero-card {
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-
-.hero-card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  margin-bottom: 14px;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #16a34a;
-}
-
-.mini-rank {
-  border: 1px solid var(--border);
-  background: var(--bg-cream);
-  border-radius: 12px;
-  padding: 14px;
-}
-
-.mini-rank + .mini-rank {
-  margin-top: 12px;
-}
-
-.muted-card {
-  opacity: 0.9;
-}
-
-.rank-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-
-.rank-badge {
-  background: var(--accent-dark);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.rank-badge.secondary {
-  background: var(--surface-soft);
-  color: var(--accent-dark);
-}
-
-.score-pill {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.inst-line {
-  margin: 4px 0 8px;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-.mini-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.mini-tags span {
-  background: var(--surface-soft);
-  color: var(--accent-dark);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 999px;
-}
-
-/* ==================== CARDS & LAYOUTS ==================== */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.two-col-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 22px;
-  align-items: start;
-  margin-top: 22px;
-}
-
-.icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--surface-soft);
-  color: var(--accent-dark);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.pill-soft {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-.pill-dark {
-  display: inline-block;
-  background: var(--surface-soft);
-  color: var(--accent-dark);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-.card-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.cycle-badge {
-  background: var(--bg-cream);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-/* ==================== FORMS & BUTTONS ==================== */
-.form-card {
-  margin-bottom: 22px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.field {
-  margin-bottom: 14px;
-}
-
-.field label {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #ffffff;
-  color: var(--ink);
-  font: inherit;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.checkbox-row input {
-  width: auto;
-}
-
-.role-switch-3 {
-  display: grid;
-  gap: 8px;
-}
-
-.role-tab {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-cream);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.role-tab.active {
-  background: var(--accent-dark);
-  color: #ffffff;
-  border-color: var(--accent-dark);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 11px 18px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-sm {
-  padding: 7px 13px;
-  font-size: 0.85rem;
-}
-
-.full-width {
-  width: 100%;
-}
-
-.btn-dark {
-  background: var(--accent-dark);
-  color: #ffffff;
-}
-
-.btn-mid {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.btn-light {
-  background: #ffffff;
-  color: var(--accent-dark);
-}
-
-.btn-outline-light {
-  background: transparent;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.btn-outline-dark {
-  background: transparent;
-  color: var(--accent-dark);
-  border-color: var(--border);
-}
-
-.detection-box {
-  margin: 12px 0 16px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.detection-box.valid {
-  background: var(--success-bg);
-  color: var(--success-ink);
-  border: 1px solid #bbf7d0;
-}
-
-.detection-box.invalid {
-  background: var(--error-bg);
-  color: var(--error-ink);
-  border: 1px solid #fecaca;
-}
-
-.feedback-msg {
-  margin-top: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--success-ink);
-}
-
-/* ==================== CV PREVIEW ==================== */
-.cv-banner {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  background: var(--accent-dark);
-  color: #ffffff;
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 16px;
-}
-
-.cv-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
-}
-
-.cv-course {
-  margin: 2px 0;
-  font-size: 0.9rem;
-  color: #f4dbd8;
-}
-
-.cv-score-box {
-  text-align: right;
-  min-width: 84px;
-}
-
-.big-avg {
-  display: block;
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.cv-section {
-  padding-top: 12px;
-  margin-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.cv-section h4 {
-  margin: 0 0 6px;
-  font-size: 0.95rem;
-}
-
-/* ==================== EMPLOYER & PRICING ==================== */
-.status-banner {
-  margin-bottom: 16px;
-  background: var(--surface-soft);
-}
-
-.search-summary {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  margin-bottom: 14px;
-}
-
-.results-stack {
-  display: grid;
-  gap: 14px;
-}
-
-.candidate-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
-  flex-wrap: wrap;
-}
-
-.candidate-card.top-rank {
-  border-color: var(--accent);
-  box-shadow: var(--shadow);
-}
-
-.cand-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.price-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.featured-price {
-  border: 2px solid var(--accent-dark);
-}
-
-.tier-tag {
-  align-self: flex-start;
-  background: var(--surface-soft);
-  color: var(--accent-dark);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.dark-tag {
-  background: var(--accent-dark);
-  color: #ffffff;
-}
-
-.price-fig {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--accent-dark);
-}
-
-.bank-details-card {
-  background: var(--bg-cream);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  margin-top: 12px;
-}
-
-.acct-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-weight: 800;
-  font-size: 1.05rem;
-}
-
-/* ==================== FOOTER ==================== */
-.footer {
-  background: var(--accent-dark);
-  color: #f4dbd8;
-  padding: 20px 0;
-  margin-top: 48px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 900px) {
-  .hero-grid,
-  .two-col-layout,
-  .grid-3,
-  .pricing-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>intern</title>
+  <link rel="stylesheet" href="style.css?v=23" />
+  <style>
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-tab="home">intern</a>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="Primary">
+        <button type="button" class="tab-btn active" data-tab="home">Home</button>
+        <button type="button" class="tab-btn" data-tab="student">Student Register</button>
+        <button type="button" class="tab-btn" data-tab="employer">Employer Search</button>
+        <button type="button" class="tab-btn" data-tab="pricing">Pricing &amp; Pay</button>
+        <button type="button" class="tab-btn" data-tab="contact">Contact</button>
+        <button type="button" class="tab-btn" id="adminNavBtn" data-tab="admin">Owner Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-soft">South African Public Universities &amp; TVET Colleges</span>
+            <h1>Where Verified Student Merit Meets the Market.</h1>
+            <p>
+              Students from all 26 public universities and 50 public TVET colleges register for R0 with their
+              official student number or email, update results every 3 months, build an automatic CV,
+              and rank first when companies search.
+            </p>
+            <div class="hero-cta">
+              <button type="button" class="btn btn-light" data-tab="student">Student Registration (R0)</button>
+              <button type="button" class="btn btn-outline-light" data-tab="employer">Browse Candidates</button>
+              <button type="button" class="btn btn-outline-light" data-tab="pricing">Pricing &amp; ABSA EFT</button>
+            </div>
+            <div class="trust-strip">
+              <span><strong>26</strong> Public Universities</span>
+              <span><strong>50</strong> Public TVET Colleges</span>
+              <span><strong>90-Day</strong> Verified Progress</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="status-dot"></span>
+              <span>Live Smart Ranking Preview</span>
+            </div>
+            <div class="mini-rank">
+              <div class="rank-top">
+                <span class="rank-badge">#1 Top Match</span>
+                <span class="score-pill">84.5% Avg • All Passed</span>
+              </div>
+              <h4>Thabo Mokoena — BTech Software Engineering</h4>
+              <p class="inst-line">Vaal University of Technology (VUT) • Verified Lecturer Ref</p>
+              <div class="mini-tags">
+                <span>WIL Completed</span>
+                <span>Python &amp; Java</span>
+                <span>Coding Club Lead</span>
+              </div>
+            </div>
+            <div class="mini-rank muted-card">
+              <div class="rank-top">
+                <span class="rank-badge secondary">#2 Match</span>
+                <span class="score-pill">79.0% Avg • All Passed</span>
+              </div>
+              <h4>Lerato Ndlovu — National Diploma: IT</h4>
+              <p class="inst-line">Tshwane University of Technology (TUT) • Verified HOD Ref</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <h2>How intern Works</h2>
+          <p>Simple mobile uploads, verified academic averages, and smart candidate ranking.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">01</div>
+            <h3>Public Campus &amp; Faculty Selection</h3>
+            <p>Choose from all 26 public universities or 50 public TVET colleges, select your faculty or programme, and verify with your student ID/email.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">02</div>
+            <h3>3-Month Auto-CV Updates</h3>
+            <p>Upload PDFs or phone photos of your transcript, WIL, certificates, and extramurals every 3 months to track grade growth.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">03</div>
+            <h3>Smart Employer Ranking</h3>
+            <p>Companies filter by campus, faculty/programme, and average %. Top students who passed all modules appear first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT REGISTER TAB -->
+    <section id="tab-student" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-dark">Government Public Institutions Only • R0 Free</span>
+          <h2>Student Registration &amp; Auto-CV Builder</h2>
+          <p>Select your public university or TVET college, choose your faculty or programme, and verify your student number or institutional email.</p>
+        </div>
+
+        <div id="studentNotificationsBox" class="card notification-card hidden">
+          <h3>Your Company Interest &amp; Interview Invites</h3>
+          <div id="studentNotificationsList"></div>
+        </div>
+
+        <div class="card form-card">
+          <h3>Step 1: Institution, Faculty / Programme &amp; Student Verification</h3>
+          <form id="studentRegForm" novalidate>
+            <div class="field">
+              <label>1. Select Institution Type *</label>
+              <div class="role-switch-3" style="grid-template-columns: repeat(2, 1fr); max-width: 460px;">
+                <button type="button" class="role-tab inst-type-tab active" data-inst-type="university">
+                  Public University (26)
+                </button>
+                <button type="button" class="role-tab inst-type-tab" data-inst-type="tvet">
+                  Public TVET College (50)
+                </button>
+              </div>
+            </div>
+
+            <div id="universitySelectGroup">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="universityInput">Type or Choose Your Public University *</label>
+                  <input type="text" id="universityInput" list="saUniversitiesList" placeholder="Start typing e.g. UJ, VUT, TUT, Wits..." />
+                  <datalist id="saUniversitiesList">
+                    <option value="Cape Peninsula University of Technology (CPUT)"></option>
+                    <option value="Central University of Technology, Free State (CUT)"></option>
+                    <option value="Durban University of Technology (DUT)"></option>
+                    <option value="Mangosuthu University of Technology (MUT)"></option>
+                    <option value="Nelson Mandela University (NMU)"></option>
+                    <option value="North-West University (NWU)"></option>
+                    <option value="Rhodes University (RU)"></option>
+                    <option value="Sefako Makgatho Health Sciences University (SMU)"></option>
+                    <option value="Sol Plaatje University (SPU)"></option>
+                    <option value="Stellenbosch University (SU)"></option>
+                    <option value="Tshwane University of Technology (TUT)"></option>
+                    <option value="University of Cape Town (UCT)"></option>
+                    <option value="University of Fort Hare (UFH)"></option>
+                    <option value="University of Johannesburg (UJ)"></option>
+                    <option value="University of KwaZulu-Natal (UKZN)"></option>
+                    <option value="University of Limpopo (UL)"></option>
+                    <option value="University of Mpumalanga (UMP)"></option>
+                    <option value="University of Pretoria (UP)"></option>
+                    <option value="University of South Africa (UNISA)"></option>
+                    <option value="University of the Free State (UFS)"></option>
+                    <option value="University of the Western Cape (UWC)"></option>
+                    <option value="University of the Witwatersrand (Wits)"></option>
+                    <option value="University of Venda (Univen)"></option>
+                    <option value="University of Zululand (Unizulu)"></option>
+                    <option value="Vaal University of Technology (VUT)"></option>
+                    <option value="Walter Sisulu University (WSU)"></option>
+                  </datalist>
+                </div>
+
+                <div class="field">
+                  <label for="universityFaculty">Choose Your Main Faculty *</label>
+                  <select id="universityFaculty">
+                    <option value="">-- Select Your University Faculty --</option>
+                    <option value="Commerce, Economic & Management Sciences">Commerce, Economic &amp; Management Sciences</option>
+                    <option value="Science & Information Technology">Science &amp; Information Technology</option>
+                    <option value="Engineering & the Built Environment">Engineering &amp; the Built Environment</option>
+                    <option value="Health Sciences">Health Sciences</option>
+                    <option value="Humanities & Social Sciences">Humanities &amp; Social Sciences</option>
+                    <option value="Education">Education</option>
+                    <option value="Law">Law</option>
+                    <option value="Agriculture & Natural Sciences">Agriculture &amp; Natural Sciences</option>
+                    <option value="Theology & Religion">Theology &amp; Religion</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="tvetSelectGroup" class="hidden">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="tvetInput">Type or Choose Your Public TVET College *</label>
+                  <input type="text" id="tvetInput" list="saTvetList" placeholder="Start typing e.g. Ekurhuleni West, Gert Sibande..." />
+                  <datalist id="saTvetList">
+                    <option value="Central Johannesburg TVET College (Gauteng)"></option>
+                    <option value="Ekurhuleni East TVET College (Gauteng)"></option>
+                    <option value="Ekurhuleni West TVET College (Gauteng)"></option>
+                    <option value="Sedibeng TVET College (Gauteng)"></option>
+                    <option value="South West Gauteng TVET College (Gauteng)"></option>
+                    <option value="Tshwane North TVET College (Gauteng)"></option>
+                    <option value="Tshwane South TVET College (Gauteng)"></option>
+                    <option value="Western TVET College / Westcol (Gauteng)"></option>
+                    <option value="Coastal KZN TVET College (KwaZulu-Natal)"></option>
+                    <option value="Elangeni TVET College (KwaZulu-Natal)"></option>
+                    <option value="Esayidi TVET College (KwaZulu-Natal)"></option>
+                    <option value="Majuba TVET College (KwaZulu-Natal)"></option>
+                    <option value="Mnambithi TVET College (KwaZulu-Natal)"></option>
+                    <option value="Mthashana TVET College (KwaZulu-Natal)"></option>
+                    <option value="Thekwini TVET College (KwaZulu-Natal)"></option>
+                    <option value="Umfolozi TVET College (KwaZulu-Natal)"></option>
+                    <option value="Umgungundlovu TVET College (KwaZulu-Natal)"></option>
+                    <option value="Buffalo City TVET College (Eastern Cape)"></option>
+                    <option value="Eastcape Midlands TVET College (Eastern Cape)"></option>
+                    <option value="Ikhala TVET College (Eastern Cape)"></option>
+                    <option value="Ingwe TVET College (Eastern Cape)"></option>
+                    <option value="King Hintsa TVET College (Eastern Cape)"></option>
+                    <option value="King Sabata Dalindyebo TVET College (Eastern Cape)"></option>
+                    <option value="Lovedale TVET College (Eastern Cape)"></option>
+                    <option value="Port Elizabeth TVET College (Eastern Cape)"></option>
+                    <option value="Boland TVET College (Western Cape)"></option>
+                    <option value="College of Cape Town for TVET (Western Cape)"></option>
+                    <option value="False Bay TVET College (Western Cape)"></option>
+                    <option value="Northlink TVET College (Western Cape)"></option>
+                    <option value="South Cape TVET College (Western Cape)"></option>
+                    <option value="West Coast TVET College (Western Cape)"></option>
+                    <option value="Capricorn TVET College (Limpopo)"></option>
+                    <option value="Lephalale TVET College (Limpopo)"></option>
+                    <option value="Letaba TVET College (Limpopo)"></option>
+                    <option value="Mopani South East TVET College (Limpopo)"></option>
+                    <option value="Sekhukhune TVET College (Limpopo)"></option>
+                    <option value="Vhembe TVET College (Limpopo)"></option>
+                    <option value="Waterberg TVET College (Limpopo)"></option>
+                    <option value="Ehlanzeni TVET College (Mpumalanga)"></option>
+                    <option value="Gert Sibande TVET College (Mpumalanga)"></option>
+                    <option value="Nkangala TVET College (Mpumalanga)"></option>
+                    <option value="Orbit TVET College (North West)"></option>
+                    <option value="Taletso TVET College (North West)"></option>
+                    <option value="Vuselela TVET College (North West)"></option>
+                    <option value="Flavius Mareka TVET College (Free State)"></option>
+                    <option value="Goldfields TVET College (Free State)"></option>
+                    <option value="Maluti TVET College (Free State)"></option>
+                    <option value="Motheo TVET College (Free State)"></option>
+                    <option value="Northern Cape Rural TVET College (Northern Cape)"></option>
+                    <option value="Northern Cape Urban TVET College (Northern Cape)"></option>
+                  </datalist>
+                </div>
+
+                <div class="field">
+                  <label for="tvetProgramme">Choose Your TVET Programme *</label>
+                  <select id="tvetProgramme">
+                    <option value="">-- Select Your TVET Programme --</option>
+                    <option value="NC(V) Programmes (Levels 2–4)">NC(V) Programmes (Levels 2–4)</option>
+                    <option value="Report 191 / NATED (N1–N6)">Report 191 / NATED (N1–N6)</option>
+                    <option value="Occupational & Trade Qualifications">Occupational &amp; Trade Qualifications</option>
+                    <option value="Adult Basic Education & Second-Chance Matric">Adult Basic Education &amp; Second-Chance Matric</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="studentIdentifier">Student Number OR Institutional Email *</label>
+                <input type="text" id="studentIdentifier" placeholder="e.g. 22104589@edu.vut.ac.za or 22104589" required />
+              </div>
+              <div class="field">
+                <label for="studentFullName">Full Name *</label>
+                <input type="text" id="studentFullName" placeholder="e.g. Zodwa Sibiya" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="studentPhone">Cellphone / WhatsApp Number *</label>
+                <input type="tel" id="studentPhone" placeholder="e.g. 072 123 4567" required />
+              </div>
+              <div class="field">
+                <label for="detectedCourse">Specific Qualification / Course Title *</label>
+                <input type="text" id="detectedCourse" placeholder="e.g. BSc Computer Science / N6 Electrical Engineering" required />
+              </div>
+            </div>
+
+            <input type="hidden" id="detectedInstitution" />
+            <div id="detectionBox" class="detection-box hidden"></div>
+
+            <button type="submit" class="btn btn-dark">Save &amp; Activate Student Profile (R0)</button>
+          </form>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card">
+            <h3>Step 2: 3-Month Progress &amp; Uploads</h3>
+            <form id="quarterlyUpdateForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="termLabel">Academic Term / Quarter</label>
+                  <select id="termLabel">
+                    <option value="Q4 2026 (Latest)">Q4 2026 (Latest)</option>
+                    <option value="Q3 2026">Q3 2026</option>
+                    <option value="Q2 2026">Q2 2026</option>
+                    <option value="Q1 2026">Q1 2026</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="termAverage">Term Average Percentage (%)</label>
+                  <input type="number" id="termAverage" min="0" max="100" step="0.1" placeholder="e.g. 82.5" required />
+                </div>
+              </div>
+
+              <div class="field checkbox-row">
+                <input type="checkbox" id="passedAllModules" checked />
+                <label for="passedAllModules">Passed all modules in this term</label>
+              </div>
+
+              <div class="field">
+                <label for="wilDetails">Practical Work / WIL / Internship Experience</label>
+                <textarea id="wilDetails" rows="2" placeholder="e.g. 6-month WIL IT Support Technician"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="extramuralsInput">Extramurals, Leadership &amp; Projects</label>
+                <textarea id="extramuralsInput" rows="2" placeholder="e.g. Hackathon Winner 2026, Enactus Treasurer"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="skillsInput">Key Skills (comma-separated)</label>
+                <input type="text" id="skillsInput" placeholder="e.g. Software Engineering, Python, SQL, Accounting" />
+              </div>
+
+              <button type="submit" class="btn btn-dark full-width">Save 3-Month Update &amp; Rebuild CV</button>
+            </form>
+          </div>
+
+          <aside class="card cv-preview">
+            <div class="cv-banner">
+              <div>
+                <span class="cv-label">AUTO-GENERATED VERIFIED CV</span>
+                <h3 id="cvName">Your Name</h3>
+                <p id="cvInstitution">Public University / TVET College</p>
+                <p id="cvFacultyOrProg" class="cv-course">Faculty / Programme</p>
+                <p id="cvCourse" class="cv-course">Qualification / Course</p>
+              </div>
+              <div class="cv-score-box">
+                <span class="big-avg" id="cvOverallAvg">0%</span>
+                <small id="cvTrend">No terms yet</small>
+              </div>
+            </div>
+
+            <div class="cv-section">
+              <h4>Practical Work / WIL / Internships</h4>
+              <p id="cvWilText">No practical work added yet.</p>
+            </div>
+
+            <div class="cv-section">
+              <h4>Extramurals, Leadership &amp; Projects</h4>
+              <p id="cvExtraText">No extramural activities added yet.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPLOYER SEARCH TAB -->
+    <section id="tab-employer" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-dark">Smart Merit-First Ranking</span>
+          <h2>Employer Talent Search</h2>
+          <p>Browse verified South African public university and TVET candidates ranked by pass rate and average percentage.</p>
+        </div>
+
+        <div id="companyStatusBanner" class="card status-banner"></div>
+        <div id="searchSummaryBar" class="search-summary"></div>
+        <div id="candidateResults" class="results-stack"></div>
+      </div>
+    </section>
+
+    <!-- PRICING TAB -->
+    <section id="tab-pricing" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-dark">Free R0 for Students • Paid Employer Plans</span>
+          <h2>Plans &amp; ABSA EFT Payment</h2>
+          <p>Students use intern free forever. Companies pay directly into the ABSA account below and submit proof of payment.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="card price-card">
+            <span class="tier-tag">Students Only</span>
+            <h3>Free Forever</h3>
+            <div class="price-fig">R0</div>
+            <p class="price-desc">Exclusive R0 plan for South African public university and TVET students.</p>
+            <button type="button" class="btn btn-mid full-width" data-tab="student">Register as Student (R0)</button>
+          </div>
+
+          <div class="card price-card">
+            <span class="tier-tag">Standard (Middleman Service)</span>
+            <h3>Single Campus Search</h3>
+            <div class="price-fig">R3,500</div>
+            <p class="price-desc">Search 1 university or college. intern acts as the middleman to relay interviews.</p>
+          </div>
+
+          <div class="card price-card featured-price">
+            <span class="tier-tag dark-tag">Premium (Direct Contact)</span>
+            <h3>Full CV &amp; Direct Contact</h3>
+            <div class="price-fig">R5,000</div>
+            <p class="price-desc">All 26 public universities &amp; 50 TVETs, full CVs, and direct student contacts.</p>
+          </div>
+        </div>
+
+        <div class="card payment-box" id="paymentSection">
+          <div class="two-col-layout">
+            <div>
+              <span class="pill-dark">Official Banking Details</span>
+              <h3>Pay via ABSA EFT</h3>
+              <div class="bank-details-card">
+                <p><strong>Bank:</strong> ABSA Bank</p>
+                <p><strong>Account Number:</strong> <span class="acct-num">4109783761</span></p>
+                <p><strong>Standard Plan:</strong> R3,500 (1 Campus + Middleman)</p>
+                <p><strong>Premium Plan:</strong> R5,000 (All Campuses + Direct Contact)</p>
+                <p><strong>Reference:</strong> Use your Company Name (e.g. <code>MTN-INTERN</code>)</p>
+              </div>
+            </div>
+
+            <div>
+              <h3>Submit Proof of Payment</h3>
+              <form id="companyPaymentForm">
+                <div class="field">
+                  <label for="payCompanyName">Company Name *</label>
+                  <input type="text" id="payCompanyName" required placeholder="e.g. MTN South Africa" />
+                </div>
+                <div class="field">
+                  <label for="payCompanyEmail">Company Work Email *</label>
+                  <input type="email" id="payCompanyEmail" required placeholder="e.g. recruitment@mtn.co.za" />
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="payPlanTier">Plan Paid For *</label>
+                    <select id="payPlanTier">
+                      <option value="Standard">Standard (R3,500)</option>
+                      <option value="Premium">Premium (R5,000)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="payCampusChoice">Chosen Campus (for Standard)</label>
+                    <input type="text" id="payCampusChoice" placeholder="e.g. VUT, TUT, UJ..." />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="payBankRef">ABSA Payment Reference Used *</label>
+                  <input type="text" id="payBankRef" required placeholder="e.g. MTN-4109783761" />
+                </div>
+                <button type="submit" class="btn btn-dark full-width">Submit Payment Proof</button>
+                <p id="paymentFeedback" class="feedback-msg"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT TAB -->
+    <section id="tab-contact" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-dark">Support &amp; Verification</span>
+          <h2>Contact intern</h2>
+          <p>Questions about student verification, company payments, or interview coordination? Send a message below.</p>
+        </div>
+
+        <div class="card">
+          <h3>Send a Message</h3>
+          <form id="contactForm">
+            <div class="field">
+              <label for="contactName">Your Name / Company / Institution</label>
+              <input type="text" id="contactName" required placeholder="e.g. Sipho Dlamini / MTN" />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" required placeholder="you@domain.co.za" />
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark full-width">Send Message</button>
+            <p id="contactFeedback" class="feedback-msg"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER ADMIN TAB -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="container section">
+        <div class="section-head">
+          <span class="pill-dark">Owner Dashboard</span>
+          <h2>Owner Management &amp; Middleman Desk</h2>
+          <p>Review ABSA EFT payments (R3,500 Standard / R5,000 Premium) and relay interview invites to students.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-title-row">
+            <h3>1. Company EFT Payments (ABSA: 4109783761)</h3>
+            <span class="cycle-badge" id="paymentCountBadge">0 Payments</span>
+          </div>
+          <div id="adminPaymentsList" class="results-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>2. Standard Company Middleman Queue</h3>
+            <span class="cycle-badge" id="relayCountBadge">0 Requests</span>
+          </div>
+          <div id="adminRelayList" class="results-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>intern</strong>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=23"></script>
+</body>
+</html>
